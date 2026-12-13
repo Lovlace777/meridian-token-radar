@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian Launch Radar — Pre-Token Valuation &amp; Farming Terminal</title>
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div>
+          <h1 class="brand-name">MERIDIAN LAUNCH RADAR</h1>
+          <p id="meta-subtitle" class="brand-sub">Empirical Pre-Token Valuation &amp; Farming Playbook Terminal</p>
+        </div>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button id="tab-radar" class="tab-btn active" type="button">Pre-Token Radar</button>
+        <button id="tab-model" class="tab-btn" type="button">Valuation Model</button>
+        <button id="tab-excluded" class="tab-btn" type="button">Excluded / Live Tokens</button>
+      </div>
+    </header>
+
+    <section id="kpi-strip" class="kpi-strip"></section>
+
+    <section id="panel-radar" class="main-panel">
+      <div class="filter-bar">
+        <input id="filter-search" class="input-ctrl search-ctrl" type="search" placeholder="Search protocol, slug, or chain..." />
+        <select id="filter-tier" class="input-ctrl">
+          <option value="all">All Tiers</option>
+          <option value="Watchlist Core">Watchlist Core ($50M+)</option>
+          <option value="Off-Watchlist Large ($50M+)">Off-Watchlist ($50M+)</option>
+          <option value="Early Radar (<$50M)">Early Radar (&lt;$50M)</option>
+        </select>
+        <select id="filter-category" class="input-ctrl">
+          <option value="all">All Categories</option>
+        </select>
+        <select id="filter-chain" class="input-ctrl">
+          <option value="all">All Chains</option>
+        </select>
+        <label class="toggle-ctrl">
+          <input id="filter-pos7d" type="checkbox" />
+          <span>7d Growth &gt; 0%</span>
+        </label>
+        <button id="btn-reset-filters" class="reset-btn" type="button">Reset</button>
+        <span id="filter-count" class="filter-count"></span>
+      </div>
+
+      <div class="workspace-split">
+        <div class="table-pane">
+          <table class="radar-table">
+            <thead>
+              <tr>
+                <th data-sort="rank" class="sortable num">Rank</th>
+                <th data-sort="name" class="sortable">Protocol</th>
+                <th>Category &amp; Tier</th>
+                <th data-sort="implied_value_usd" class="sortable num active-sort">Implied FDV ↓</th>
+                <th class="num">80% Band</th>
+                <th data-sort="tvl_usd" class="sortable num">TVL</th>
+                <th data-sort="efficiency_ratio" class="sortable num">FDV/TVL</th>
+                <th data-sort="change_7d" class="sortable num">7d TVL</th>
+                <th data-sort="age_days" class="sortable num">Tracked Age</th>
+              </tr>
+            </thead>
+            <tbody id="radar-tbody"></tbody>
+          </table>
+        </div>
+
+        <aside id="detail-drawer" class="detail-drawer hidden" aria-label="Protocol Detail">
+          <div id="detail-content"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="panel-model" class="main-panel hidden"></section>
+    <section id="panel-excluded" class="main-panel hidden"></section>
+  </div>
+
+  <script src="../data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
